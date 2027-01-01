@@ -19,6 +19,9 @@
 @import "shadcn/tailwind.css";
 @import "./evil-labs/dist/fonts.css";
 @import "./evil-labs/dist/evil-labs.css";
+/* The built punch card game is not garden markup. */
+@source not "../../public/projects/icm";
+@source not "../pages/projects/icm";
 @plugin "@tailwindcss/forms";
 @plugin "tailwindcss-motion";
 /* .dark is kept in step with the resolved mode by ThemeScript.astro, so

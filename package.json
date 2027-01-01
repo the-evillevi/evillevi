@@ -21,7 +21,9 @@
     "chess:sync": "node scripts/sync-chess.mjs",
     "chess:sync:check": "node scripts/sync-chess.mjs --check",
     "evil:sync": "node scripts/sync-evil-labs.mjs",
-    "evil:sync:check": "node scripts/sync-evil-labs.mjs --check"
+    "evil:sync:check": "node scripts/sync-evil-labs.mjs --check",
+    "icm:sync": "node scripts/sync-icm.mjs",
+    "icm:sync:check": "node scripts/sync-icm.mjs --check"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",

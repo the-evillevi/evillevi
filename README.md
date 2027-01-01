@@ -2,6 +2,8 @@
 
 The garden includes **3D Chess** at `/projects/3d-chess/`: Strato Chess and Chess³, local practice and private Supabase matches. See [rules and conventions](docs/chess-rules.md) and [development, testing and deployment](docs/chess-deployment.md).
 
+It also includes **ICM**, a punch card programming game, at `/projects/icm/`. The game lives in [its own repo](https://github.com/the-evillevi/icm). `pnpm icm:sync` builds it from `~/Repositories/icm` (or `ICM_DIR`) and copies the result here. Do not edit the copy.
+
 ```sh
 pnpm create astro@latest -- --template basics
 ```
@@ -40,6 +42,7 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm dev`          | Starts local dev server at `localhost:4321`      |
 | `pnpm build`        | Build your production site to `./dist/`          |
 | `pnpm preview`      | Preview your build locally, before deploying     |
+| `pnpm icm:sync`     | Rebuilds the ICM game and copies it here         |
 | `pnpm astro ...`    | Run CLI commands like `astro add`, `astro check` |
 | `pnpm astro --help` | Get help using the Astro CLI                     |
 
