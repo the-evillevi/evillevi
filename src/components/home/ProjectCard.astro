@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import IcmThumbnail from "@/components/home/IcmThumbnail.astro";
 import Wordmark from "@/components/garden/Wordmark.astro";
 import SpaagFriend from "@/components/three/SpaagFriend";
 import { SPAAG_FRIENDS } from "@/lib/evil-labs/friends";
@@ -78,6 +79,8 @@ const cat = SPAAG_FRIENDS.find((friend) => friend.id === "cat")!;
           ))}
           <span class="absolute right-4 bottom-2 text-5xl text-[#eee6d6]">♞</span>
         </div>
+      ) : entry.id === "icm" ? (
+        <IcmThumbnail />
       ) : (
         <div class="grid h-full place-items-center bg-[repeating-linear-gradient(45deg,var(--evil-color-surface)_0_12px,var(--evil-color-background)_12px_24px)]">
           <span class="evil-tag">{title}</span>

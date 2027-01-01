@@ -6,3 +6,6 @@ coverage/
 # Byte-for-byte copies of the Evil Labs design system (pnpm evil:sync)
 src/styles/evil-labs/
 src/assets/evil-labs/
+# The built punch card game (pnpm icm:sync)
+public/projects/icm/
+src/pages/projects/icm/

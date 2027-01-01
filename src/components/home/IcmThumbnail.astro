@@ -1,0 +1,69 @@
+---
+/** Punch cards from ICM, in the game's own colors. The holes are the real IBM 029 code for the text. */
+const TEXT = "YOUR WORK IS MYSTERIOUS AND IMPORTANT.";
+const ROWS = [12, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+const PITCH = 11;
+const LEFT = 20;
+const rowY = (row: number) => 30 + ROWS.indexOf(row) * 15;
+
+function holes(character: string): number[] {
+  if (character === ".") return [12, 8, 3];
+  const letter = "ABCDEFGHIJKLMNOPQR/STUVWXYZ".indexOf(character);
+  if (letter < 0) return [];
+  // A to I, J to R, then S to Z, which start at 2.
+  return [[12, 11, 0][Math.floor(letter / 9)]!, (letter % 9) + 1];
+}
+
+const columns = [...TEXT].map((character, i) => ({
+  character,
+  x: LEFT + i * PITCH,
+  punched: holes(character),
+}));
+const outline = "M14 0H700V215H0V16Z";
+---
+
+<svg
+  class="block size-full bg-[#3f5a68]"
+  viewBox="0 0 340 152"
+  preserveAspectRatio="xMinYMid slice"
+>
+  <g transform="translate(24 26) rotate(-4)">
+    <path d={outline} fill="#2b414d" transform="translate(7 9)"></path>
+    <path d={outline} fill="#b5cdd6" transform="translate(16 -17)"></path>
+    <path d={outline} fill="#e6b9c2" transform="translate(8 -8)"></path>
+    <path d={outline} fill="#ead9ab"></path>
+    {
+      columns.map(({ character, x, punched }) => (
+        <>
+          <text
+            x={x}
+            y="16"
+            fill="#1d2b31"
+            font-family="monospace"
+            font-size="11"
+            font-weight="700"
+            text-anchor="middle"
+          >
+            {character}
+          </text>
+          {ROWS.map((row) =>
+            punched.includes(row) ? (
+              <rect x={x - 3} y={rowY(row) - 6} width="6" height="12" fill="#1d2b31" />
+            ) : row < 10 ? (
+              <text
+                x={x}
+                y={rowY(row) + 3}
+                fill="#a08c55"
+                font-family="monospace"
+                font-size="7"
+                text-anchor="middle"
+              >
+                {row}
+              </text>
+            ) : null,
+          )}
+        </>
+      ))
+    }
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+---
+title: "ICM"
+description: "A punch card programming game. Punch cards, repair decks and run them on a 1960s mainframe. Best on a computer: cards are punched on a real keyboard."
+valueProp: "Your work is mysterious and important. It is also in FORTRAN, one punch card at a time."
+tech: ["TypeScript", "three.js", "Web Audio", "Vite"]
+liveUrl: "/projects/icm"
+repoUrl: "https://github.com/the-evillevi/icm"
+featured: true
+order: 4
+tags: ["projects", "games", "3d"]
+---
+
+**Play it on a computer.** You can look around on a phone or tablet, but you need a keyboard to punch cards.
+
+### A new job at a strange company
+
+You are a new programmer at International Commerce Machines, in 1964. Your predecessor left 13 unfinished decks of punch cards. Punch the missing cards, repair the wrong ones and send each deck to the machine room. You do not need to know any of the languages: the manual on your desk explains what each job needs.
+
+### Cards made of holes
+
+A card stores holes, not text. The card punch follows the IBM 029: a hole cannot be erased, a wrong card has to be punched again, and good columns can be copied from the old card. Programs are read back from the holes, so a column punched twice really is unreadable.
+
+### Four languages, written from scratch
+
+Every job can be solved in FORTRAN IV, ALGOL 60, COBOL or System/360 assembler. Each language is a working subset with its own processor in TypeScript, and all four share one small interface. Errors name the card and the column, and say what to try next.
+
+### Watching the machine think
+
+A test run can be watched on four cameras in the machine room, built in three.js and seen through a shader that imitates an old monitor. The program finishes at once and every step is recorded, so the room can play it back: pause it, follow one card at a time, or clip a card to stop there. A submission runs on sealed data, which you only see if your deck fails on it.
+
+### Sound
+
+The music is a remix of Erik Satie's Gnossienne No. 1, put together in the browser from recordings of a real piano. Every click, thud and burst of static is made with Web Audio.
+
+Twelve of the jobs are based on exercises from [Exercism](https://github.com/exercism/problem-specifications). See the [credits and licenses](/projects/icm/licenses.txt), or [report to your desk](/projects/icm/).
